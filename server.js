@@ -20,7 +20,7 @@ app.set("views engine", "ejs");
 
 
 // 4 Routing codelari
-app.get("/hello", function(req, res){
+app.get("/", function(req, res){
     res.end(`<h1>HELLOO WORLD</h1>`);
 });
 app.get("/gift", function(req, res){
