@@ -16,16 +16,20 @@ app.use(express.urlencoded({extended: true}));
 
 // 3 Views codelari
 app.set("views", "views");
-app.set("views engine", "ejs");
+app.set("view engine", "ejs");
 
 
 // 4 Routing codelari
-app.get("/", function(req, res){
-    res.end(`<h1>HELLOO WORLD</h1>`);
-});
-app.get("/gift", function(req, res){
-    res.end(`<h1>siz sovgalar bolimidasiz</h1>`);
-});
+//malumotni ozi bilan olib kelish uchun 
+app.post("/create-item", (req, res) => {
+    console.log(req.body);
+    res.json({test: "success"})
+})
+
+//get malumotni olish uchun ishlatamiz 
+app.get("/", function (req, res) {
+    res.render("harid") 
+})
 
 const server = http.createServer(app);
 let PORT = 3000;
