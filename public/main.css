@@ -1,0 +1,468 @@
+/* ==========================================================
+   main.css  -  save this as:  public/main.css
+   Matches author.ejs (your portfolio page)
+   ========================================================== */
+
+/* ---------- 1. Basics (colors + reset) ---------- */
+:root {
+    --orange: #f9a826;
+    --dark: #1e1e2a;
+    --text-gray: #8a8a96;
+    --line-gray: #e6e6ee;
+    --page-bg: #efeff6;
+}
+
+* {
+    box-sizing: border-box;   /* padding never makes boxes bigger than you set */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #ffffff;
+    color: var(--dark);
+}
+
+/* ---------- 2. Overall page: 3 columns side by side ---------- */
+.frame {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.main_frame {
+    width: 100%;
+    max-width: 1450px;
+    min-height: 100vh;
+    display: flex;            /* puts left, middle, right in a row */
+}
+
+/* ---------- 3. LEFT COLUMN (profile) ---------- */
+.left_frame {
+    width: 300px;
+    flex-shrink: 0;
+    padding: 30px 28px;
+    background: #ffffff;
+}
+
+.left_1 {
+    text-align: center;
+}
+
+.left_1_1 img {
+    width: 106px;
+    height: 106px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--page-bg);
+}
+
+.left_1_2 {
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.left_1_3 {
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--text-gray);
+}
+
+.left_icons {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.link_href {
+    display: block;
+    text-decoration: none;
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon_1 {
+    width: 10px;
+    height: 10px;
+}
+
+/* thin grey line between sections */
+.marginer {
+    height: 1px;
+    background: var(--line-gray);
+    margin: 24px 0;
+}
+
+/* Age / Residence / Freelance / Address */
+.left_2 {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+}
+
+.content_left,
+.content_right {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.content_right {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.content_left span,
+.content_right span {
+    line-height: 18px;
+}
+
+.content_left span {
+    background: var(--orange);
+    padding: 0 6px;
+    width: fit-content;
+}
+
+/* Languages + Skills (progress bars) */
+.left_3 .top span,
+.left_4 .top span,
+.top_extra span {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.lang {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-gray);
+    margin-bottom: 5px;
+}
+
+.line {
+    width: 100%;
+    height: 3px;
+    background: var(--line-gray);
+    border-radius: 3px;
+    margin-bottom: 14px;
+}
+
+/* the orange part that fills the bar */
+.in_line1,
+.in_line2,
+.in_line3 {
+    height: 100%;
+    background: var(--orange);
+    border-radius: 3px;
+}
+
+.in_line1 { width: 100%; }
+.in_line2 { width: 80%; }
+.in_line3 { width: 60%; }
+
+/* Extra skills */
+.cons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-gray);
+    margin-bottom: 9px;
+}
+
+.cons img {
+    width: 12px;
+    height: 12px;
+}
+
+/* ---------- 4. MIDDLE COLUMN (hero + services) ---------- */
+.midd_frame {
+    flex: 1;
+    min-width: 0;
+    background: var(--page-bg);
+    
+    
+}
+
+/* Hero (big title + man photo) */
+.midd_top {
+    margin-left: 30px;
+    position: relative;
+    display: flex;
+    width: 971px;
+    height: 420px;
+    background: #ffffff;
+    
+}
+
+/* decorative little shapes sit behind everything */
+.kubic_boxs {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.kubic_boxs img {
+    width: 15px;
+    height: 15px;
+    object-fit: cover;
+}
+
+.left_page {
+    position: relative;
+    z-index: 1;
+    width: 55%;
+    padding: 60px 40px;
+}
+
+.left_page > span {
+    display: block;
+    font-size: 46px;
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.left_page p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-gray);
+    max-width: 420px;
+    margin-bottom: 28px;
+}
+
+.left_page button {
+    background: var(--orange);
+    border: none;
+    padding: 14px 24px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.left_page button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(249, 168, 38, 0.4);
+}
+
+/* The photo of the man.
+   !! Export that photo from Pixso and save it as public/images/hero.png !! */
+.right_page {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    background-image: url("/author/images/Yourimage.png");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: contain;
+}
+
+/* "My services" heading */
+.midd_midd {
+    text-align: center;
+    padding: 80px 40px 30px;
+}
+
+.midd_midd span {
+    display: block;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.midd_midd p {
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--text-gray);
+}
+
+/* Service cards: 3 per row */
+.midd_bott {
+    padding: 20px 20px 50px;
+}
+
+.con_boxes1,
+.con_boxes2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.box {
+    background: #ffffff;
+    padding: 36px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.box .img img {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+}
+
+.box .text span {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: capitalize;
+    margin-bottom: 8px;
+}
+
+.box .text p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--text-gray);
+}
+
+.aa {
+    margin-top: 12px;
+}
+
+.aa a {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--orange);
+    text-decoration: none;
+}
+
+/* ---------- 5. RIGHT COLUMN (round menu buttons) ---------- */
+.right_frame {
+    width: 107px;
+    flex-shrink: 0;
+    background: #ffffff;
+    padding: 30px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.topp {
+    height: 174px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topp img {
+    width: 36px;
+    height: 36px;
+    
+}
+.topp .top {
+    width: 56px;
+    height: 56px;
+    
+}
+
+.butts {
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.butt,
+.buttt {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--page-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.butt {
+    background: var(--orange);   /* the active "Home" button */
+}
+
+.butt:hover,
+.buttt:hover {
+    transform: scale(1.1);
+}
+
+.butt img,
+.buttt img {
+    width: 20px;
+    height: 20px;
+}
+
+/* ---------- 6. Small screens (phones/tablets) ---------- */
+@media (max-width: 1000px) {
+    .main_frame {
+        flex-direction: column;
+    }
+
+    .left_frame,
+    .right_frame {
+        width: 100%;
+    }
+
+    .right_frame {
+        flex-direction: row;
+        justify-content: center;
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .topp,
+    .butts {
+        flex-direction: row;
+        margin-top: 0;
+    }
+
+    .midd_top {
+        flex-direction: column;
+    }
+
+    .left_page {
+        width: 100%;
+    }
+
+    .right_page {
+        min-height: 300px;
+    }
+
+    .con_boxes1,
+    .con_boxes2 {
+        grid-template-columns: 1fr;
+    }
+}

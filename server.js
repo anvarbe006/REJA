@@ -28,8 +28,8 @@ app.post("/create-item", (req, res) => {
 
 //get malumotni olish uchun ishlatamiz 
 app.get("/", function (req, res) {
-    res.render("harid") 
-})
+    res.render("author", { user: { name: "Marcos", profession: "Heart" } });
+});
 
 const server = http.createServer(app);
 let PORT = 3000;
