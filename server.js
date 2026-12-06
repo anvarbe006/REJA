@@ -12,7 +12,7 @@ mongodb.connect(connectionString,
     (err, client) => {
         if(err)  console.log("ERROR on connection Mongodb", err);
         else {
-            console.log("Mongodb connection succed")
+            console.log("Mongodb connection successed")
             module.exports = client;
             const app = require("./app")
             const server = http.createServer(app);
