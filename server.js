@@ -24,17 +24,22 @@ app.set("view engine", "ejs");
 app.post("/create-item", (req, res) => {
     console.log(req.body);
     res.json({test: "success"})
-})
+});
+
+app.get("/", function (req, res) {
+    res.render("reja");
+});
 
 //get malumotni olish uchun ishlatamiz 
-app.get("/", function (req, res) {
+app.get("/author", function (req, res) {
     res.render("author", { user: { name: "Marcos", profession: "Heart" } });
 });
 
 const server = http.createServer(app);
 let PORT = 3000;
 server.listen(PORT, function () {
-    console.log(`THE server is running successfully on port: ${PORT}`);
+    console.log(`THE server is running successfully on port: ${PORT}, http://localhost:${PORT}`
+ );
 });
 
 
