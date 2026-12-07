@@ -1,17 +1,20 @@
-""
-console.log("========MIT_TASK_1=========") 
 
+console.log("========MIT_B_TASK=========") 
 
+    
 
-function countLetter(c, text) {
+const countDigits = (text) => {
   let count = 0;
-  for (const letter of text) {
-    if (letter === c) {
+  for (const ele of text) {
+    if ( ele >= "0" && ele <= "9" ) {
       count++;
     }
+    // console.log(ele)
   }
   return count;
 }
+const javob = countDigits("nn4488cc00dd55ss")
+console.log("javob:", javob)
 
-const result = countLetter("e", "kwjdcbnwiewygweueeeee");
-console.log("result:", result);
+
+
