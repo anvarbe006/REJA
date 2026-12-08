@@ -24,31 +24,32 @@ app.set("view engine", "ejs");
 
 // 4 Routing codelari
 //malumotni ozi bilan olib kelish uchun 
+
 app.post("/create-item", (req, res) => {
     console.log("user entered / create-item");
     const new_reja = req.body.reja;
     db.collection("plans").insertOne({reja: new_reja }, (err, data) => {
-        if (err) {
-            console.log(err);
-            res.end("somthing went wrong");
-        }else {
-            res.end("successfully added")
-        }
-    })
+        console.log(data.ops);
+       res.json(data.ops[0]);
+    });
 });
+
+
 
 app.get("/", function (req, res) {
     console.log("user entered /");
     db.collection("plans").find().toArray((err, data) => {
         if(err) {
-            console.log(err);
+            console.log(err);       
             res.end("somthing wnet wrong ");
         }
         else {
-            res.render("reja", {items: data} );
+            res.render("reja", {items: data });
         }
     });
 });
+
+
 
 //get malumotni olish uchun ishlatamiz 
 app.get("/author", function (req, res) {
