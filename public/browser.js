@@ -1,5 +1,3 @@
-
-
 console.log("frontend JS ishga tushdi ")
 
 
