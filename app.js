@@ -11,9 +11,9 @@ const mongodb = require("mongodb");
 
 
 // 1 Kirish codelar 
-app.use(express.static("public"));
-app.use(express.json());
-app.use(express.urlencoded({extended: true}));
+app.use(express.static("public")); // Middleware DP > public ochiqladi 
+app.use(express.json()); // Middleware DP > Rest API xizmat
+app.use(express.urlencoded({extended: true})); // Middleware DP > Traditional API hizmat
 
 
 
@@ -43,6 +43,27 @@ app.post("/delete-item", (req, res) => {
             res.json({state: "success"});
         }
     );
+});
+
+app.post("/edit-item", (req,res) => {
+    const data = req.body;
+    console.log(data);
+    db.collection("plans").findOneAndUpdate(
+    {_id: new mongodb.ObjectId(data.id)},
+    {$set: {reja: data.new_input} }, 
+    function(err, data) {
+        res.json({state: "success"});
+    }
+  );
+    
+});
+
+app.post("/delete-all", (req, res) => {
+    if(req.body.delete_all) {
+        db.collection("plans").deleteMany(function() {
+            res.json({state: "hamma rejalarni ochirildi "})
+        });
+    }
 });
 
 app.get("/", function (req, res) {

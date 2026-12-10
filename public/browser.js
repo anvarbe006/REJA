@@ -1,3 +1,5 @@
+
+
 console.log("frontend JS ishga tushdi ")
 
 
@@ -63,6 +65,32 @@ document.addEventListener("click", function (e) {
 
     // edit oper
     if (e.target.classList.contains("edit-me")) {
-        alert("siz edit tugmasini bosdingiz");
+        let userInput = prompt (
+            "Õzgartirish kiriting", 
+            e.target.parentElement.parentElement.querySelector(".item-text").innerHTML
+        );
+        if (userInput) {
+            axios.post("/edit-item", {
+                id: e.target.getAttribute("data-id"), 
+                new_input: userInput,
+            })
+            .then(response => {
+                console.log(response);
+                e.target.parentElement.parentElement.querySelector(
+                    ".item-text"
+                ).innerHTML = userInput;
+            })
+            .catch(err => {
+                console.log("itlimos qaytadan harakat qiling!")
+            })
+        }
     }
+});
+
+document.getElementById("clean-all").addEventListener("click", function () {
+    axios.post("/delete-all", {delete_all: true}).then(response => {
+        alert(response.data.state)
+        document.location.reload();
+    })
 })
+
