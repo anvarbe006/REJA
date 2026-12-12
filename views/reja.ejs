@@ -7,6 +7,88 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 
+    <style>
+  /* Page background and title */
+  body {
+    background-color: #121212 !important;
+    color: #e0e0e0;
+  }
+  h1 {
+    color: #2ecc71;
+  }
+
+  /* The box around the input */
+  .jumbotron {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 10px;
+  }
+
+  /* The text input */
+  #create-field {
+    background-color: #1a1a1a;
+    color: #fff;
+    border: 2px solid #2ecc71;
+  }
+  #create-field:focus {
+    background-color: #1a1a1a;
+    color: #fff;
+    border-color: #2ecc71;
+    box-shadow: 0 0 10px #2ecc71;
+  }
+
+  /* The list items (including ones added later) */
+  #item-list .list-group-item {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    border: 1px solid #333;
+    border-left: 4px solid #2ecc71;
+  }
+  #item-list .list-group-item:hover {
+    background-color: #262626;
+    border-left-color: #00ff88;
+  }
+
+  /* Add button (green) */
+  .btn-primary {
+    background-color: #000;
+    border: 2px solid #2ecc71;
+    color: #2ecc71;
+  }
+  .btn-primary:hover, .btn-primary:active {
+    background-color: #2ecc71 !important;
+    border-color: #2ecc71 !important;
+    color: #000 !important;
+    box-shadow: 0 0 10px #2ecc71;
+  }
+
+  /* Edit button (green) */
+  .edit-me {
+    background-color: #000;
+    border: 2px solid #2ecc71;
+    color: #2ecc71;
+  }
+  .edit-me:hover, .edit-me:active {
+    background-color: #2ecc71 !important;
+    border-color: #2ecc71 !important;
+    color: #000 !important;
+    box-shadow: 0 0 10px #2ecc71;
+  }
+
+  /* Delete buttons (red) */
+  .delete-me, #clean-all {
+    background-color: #000 !important;
+    border: 2px solid #e74c3c;
+    color: #e74c3c;
+  }
+  .delete-me:hover, .delete-me:active,
+  #clean-all:hover, #clean-all:active {
+    background-color: #e74c3c !important;
+    border-color: #e74c3c !important;
+    color: #000 !important;
+    box-shadow: 0 0 10px #e74c3c;
+  }
+    </style>
 </head>
 <body style="background-color: rgb(240, 191, 126);">
     <div class="container">

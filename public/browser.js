@@ -48,7 +48,7 @@ document.getElementById("create-form").addEventListener("submit", function (e) {
 
 
 document.addEventListener("click", function (e) {
-    // delete oper
+    // delete operator 
     console.log(e.target);
     if (e.target.classList.contains("delete-me")){
         if(confirm("Anniq ochirmoqchimisiz?")) {
@@ -63,7 +63,7 @@ document.addEventListener("click", function (e) {
         }
     }
 
-    // edit oper
+    // edit operator 
     if (e.target.classList.contains("edit-me")) {
         let userInput = prompt (
             "Õzgartirish kiriting", 
@@ -86,7 +86,7 @@ document.addEventListener("click", function (e) {
         }
     }
 });
-
+   // delete all operator 
 document.getElementById("clean-all").addEventListener("click", function () {
     axios.post("/delete-all", {delete_all: true}).then(response => {
         alert(response.data.state)
