@@ -3,7 +3,7 @@ const mongodb = require("mongodb");
 
 let db;
 const connectionString =
-  "mongodb+srv://anvarbeksobirov2006_db_user:AvdAsjzZUDxmSjRE@bek.ulnyzrk.mongodb.net/REJA";
+  "mongodb+srv://anvarbeksobirov2006_db_user:198206_aN@bek.ulnyzrk.mongodb.net/REJA";
 
 mongodb.connect(
   connectionString,
