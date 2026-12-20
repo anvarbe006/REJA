@@ -1,16 +1,17 @@
 console.log(
-  "=================================MIT_K_TASK=================================",
+  "=================================MIT_L_TASK=================================",
 );
 
-function countVowels(word) {
-  const vowels = "aeiou";
-  let result = 0;
+// Shunday function yozing, u string qabul qilsin va string ichidagi hamma sozlarni chappasiga yozib va sozlar ketma-ketligini buzmasdan
+// stringni qaytarsin. MASALAN: reverseSentence("we like coding!") return "ew ekil gnidoc".
 
-  for (const letter of word.toLowerCase()) {
-    if (vowels.includes(letter)) {
-      result++;
-    }
+function splitWords(text) {
+  let words = text.split(" ");
+  let result = [];
+
+  for (let i = 0; i < words.length; i++) {
+    result.push(words[i].split("").reverse().join(""));
   }
-  return result;
+  return result.join(" ");
 }
-console.log(countVowels("hello"));
+console.log(splitWords(" we like coding "));
